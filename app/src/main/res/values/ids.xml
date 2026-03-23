@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ONLY IDs here -->
+    <item name="tv_card_number_preview" type="id"/>
+    <item name="tv_card_holder_preview" type="id"/>
+    <item name="tv_expiry_preview" type="id"/>
+    <!-- etc... -->
+</resources>

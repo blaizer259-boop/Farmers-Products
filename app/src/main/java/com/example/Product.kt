@@ -1,0 +1,1 @@
+// Redundant file, moved to com.example.quest.Product.kt

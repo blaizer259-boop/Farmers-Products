@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    tools:context=".FarmDashboardActivity">
+
+    <!-- Header Section - Pinned to Top -->
+    <RelativeLayout
+        android:id="@+id/header_layout"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="@android:color/white"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/back"
+            android:layout_centerVertical="true"
+            app:tint="#2E7D32" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Farm Inventory"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#2E7D32"
+            android:layout_centerInParent="true" />
+
+    </RelativeLayout>
+
+    <!-- Scrollable content - Fills middle space and expands to fill screen height -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@+id/bottom_navigation"
+        app:layout_constraintTop_toBottomOf="@id/header_layout">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- Search Section - No horizontal padding to fill width -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/search_card"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_margin="16dp"
+                app:cardCornerRadius="27dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#F8F8F8"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:gravity="center_vertical">
+
+                    <View
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:background="@drawable/gray_circle"
+                        android:layout_marginStart="8dp"/>
+
+                    <EditText
+                        android:id="@+id/search_edit_text"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="Search products..."
+                        android:background="@null"
+                        android:textSize="14sp"
+                        android:textColorHint="#BCBCBC"
+                        android:layout_marginStart="14dp"
+                        android:importantForAutofill="no"
+                        android:inputType="text"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Categories Section -->
+            <LinearLayout
+                android:id="@+id/categories_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="8dp"
+                app:layout_constraintTop_toBottomOf="@id/search_card">
+
+                <TextView
+                    android:id="@+id/tab_all"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="All"
+                    android:paddingHorizontal="32dp"
+                    android:paddingVertical="8dp"
+                    android:textSize="14sp"
+                    android:textColor="#2E7D32"
+                    android:background="@drawable/edittext_border"
+                    android:layout_marginEnd="12dp"/>
+
+                <TextView
+                    android:id="@+id/tab_vegetables"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Vegetables"
+                    android:paddingHorizontal="24dp"
+                    android:paddingVertical="8dp"
+                    android:textSize="14sp"
+                    android:textColor="#2E7D32"
+                    android:background="@drawable/edittext_border"
+                    android:layout_marginEnd="12dp"/>
+
+                <TextView
+                    android:id="@+id/tab_fruits"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Fruits"
+                    android:paddingHorizontal="32dp"
+                    android:paddingVertical="8dp"
+                    android:textSize="14sp"
+                    android:textColor="#2E7D32"
+                    android:background="@drawable/edittext_border"/>
+
+            </LinearLayout>
+
+            <!-- Market Status Header -->
+            <LinearLayout
+                android:id="@+id/market_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="16dp"
+                android:paddingHorizontal="16dp"
+                app:layout_constraintTop_toBottomOf="@id/categories_layout">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Current Market"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#333333"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="LIVE"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:background="#FF5252"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="2dp"
+                    android:layout_marginStart="8dp"/>
+            </LinearLayout>
+
+            <!-- 2x2 Responsive Grid - Expands to fill the entire remaining screen height -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/grid_container"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="8dp"
+                android:padding="8dp"
+                app:layout_constraintTop_toBottomOf="@id/market_header"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <!-- Row 1: Tomato and Kale -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_tomato"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/card_kale"
+                    app:layout_constraintBottom_toTopOf="@+id/card_honey">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                        <ImageView android:id="@+id/img_tomato" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/tomato" />
+                        <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bottom_gradient_overlay" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10dp" android:background="#4CAF50" android:paddingHorizontal="6dp" android:paddingVertical="2dp" android:text="IN STOCK" android:textColor="#FFFFFF" android:textSize="8sp" android:textStyle="bold" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:orientation="vertical" android:padding="12dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tomato" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="$3.50 / lb" android:textColor="#FFFFFF" android:textSize="12sp" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_kale"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/card_tomato"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toTopOf="@+id/card_corn">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                        <ImageView android:id="@+id/img_kale" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/organic_kale" />
+                        <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bottom_gradient_overlay" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10dp" android:background="#4CAF50" android:paddingHorizontal="6dp" android:paddingVertical="2dp" android:text="IN STOCK" android:textColor="#FFFFFF" android:textSize="8sp" android:textStyle="bold" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:orientation="vertical" android:padding="12dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Organic kale" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="$2.75 / bunch" android:textColor="#FFFFFF" android:textSize="12sp" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Row 2: Honey and Corn -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_honey"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp"
+                    app:layout_constraintTop_toBottomOf="@+id/card_tomato"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/card_corn"
+                    app:layout_constraintBottom_toBottomOf="parent">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                        <ImageView android:id="@+id/img_honey" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/honey" />
+                        <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bottom_gradient_overlay" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10dp" android:background="#FFA000" android:paddingHorizontal="6dp" android:paddingVertical="2dp" android:text="LOW STOCK" android:textColor="#FFFFFF" android:textSize="8sp" android:textStyle="bold" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:orientation="vertical" android:padding="12dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Honey" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="$12.00 / jar" android:textColor="#FFFFFF" android:textSize="12sp" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_corn"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_margin="4dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp"
+                    app:layout_constraintTop_toBottomOf="@+id/card_kale"
+                    app:layout_constraintStart_toEndOf="@+id/card_honey"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent">
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                        <ImageView android:id="@+id/img_corn" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/maize" />
+                        <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bottom_gradient_overlay" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10dp" android:background="#F44336" android:paddingHorizontal="6dp" android:paddingVertical="2dp" android:text="SOLD OUT" android:textColor="#FFFFFF" android:textSize="8sp" android:textStyle="bold" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:orientation="vertical" android:padding="12dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sweet corn" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="$0.85 / ear" android:textColor="#FFFFFF" android:textSize="12sp" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Original RecyclerView (Hidden) -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/products_recycler_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom Navigation - Pinned to Bottom -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        app:cardElevation="12dp"
+        app:cardCornerRadius="0dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:background="@android:color/white"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:id="@+id/bottom_market"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/marketing" app:tint="#2E7D32"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Market" android:textSize="11sp" android:textStyle="bold" android:textColor="#2E7D32"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/bottom_inventory"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/inventory" app:tint="#2E7D32"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Inventory" android:textSize="11sp" android:textStyle="bold" android:textColor="#2E7D32"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/bottom_prices"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/price" app:tint="#2E7D32"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Prices" android:textSize="11sp" android:textStyle="bold" android:textColor="#2E7D32"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/bottom_payment"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/profile" app:tint="#2E7D32"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Payment" android:textSize="11sp" android:textStyle="bold" android:textColor="#2E7D32"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "940170044408",
+    "firebase_url": "https://quest-2dcf9-default-rtdb.firebaseio.com",
+    "project_id": "quest-2dcf9",
+    "storage_bucket": "quest-2dcf9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:940170044408:android:aac920be283f4e1904ac0d",
+        "android_client_info": {
+          "package_name": "com.ben.market"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDtYtqCyBT2m3Qq1iu-4cmEtjqgSmxp8S0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:940170044408:android:9a162fead2f9a12704ac0d",
+        "android_client_info": {
+          "package_name": "com.example.quest"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDtYtqCyBT2m3Qq1iu-4cmEtjqgSmxp8S0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

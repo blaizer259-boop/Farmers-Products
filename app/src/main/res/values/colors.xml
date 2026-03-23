@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ONLY colors here -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="green">#4CAF50</color>
+    <color name="purple">#4fa853</color>
+    <color name="pink">#E91E63</color>
+    <color name="material_blue">#2196F3</color>
+    <color name="dark_gray">#757575</color>
+    <color name="gray">#898989</color>
+    <color name="light_gray">#E0E0E0</color>
+    <color name="orange">#FF9800</color>
+    <color name="red">#F44336</color>
+    <color name="in_stock_bg">#E8F5E9</color>
+    <color name="low_stock_bg">#FFF3E0</color>
+    <color name="out_of_stock_bg">#FFEBEE</color>
+</resources>
